@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siren Marie – Art Director</title>
+  <meta name="description" content="Portefølje for Siren Marie, Art Director.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Bowlby+One&family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Kommer man hit ved å bla om fra Om meg, skal siden ligge ferdig på arket
+    (function (html) {
+      if (self !== top) html.classList.add("bladd", "i-ramme");
+      try {
+        if (self === top && sessionStorage.getItem("bladd")) { html.classList.add("bladd"); sessionStorage.removeItem("bladd"); }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <style>
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .portrait {
+      width: min(440px, 70vw);
+      margin-top: 40px;
+    }
+    .portrait > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* myk overgang mot bakgrunnen */
+      -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 84%, transparent 100%);
+              mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 84%, transparent 100%);
+    }
+    .arkiv-title { margin: 0 0 110px; text-align: center; }
+    .arkiv-title img { width: min(440px, 70vw); height: auto; }
+
+    .hero .marker-title { margin-top: 40px; }
+
+    .scroll-hint {
+      margin: 18px 0 40px;
+      color: var(--ink);
+      font-size: 24px;
+      animation: bob 1.8s ease-in-out infinite;
+      text-decoration: none;
+    }
+    @keyframes bob { 50% { transform: translateY(8px); } }
+
+    /* ---------- Arkiv ---------- */
+    #arkiv { padding: 60px 24px 110px; overflow-x: clip; scroll-margin-top: 0; }
+    #arkiv .marker-title { margin-bottom: 120px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(40px, 10vw, 180px);
+      row-gap: 70px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .grid .card:nth-child(even) { margin-top: -30px; }
+    .grid .card:nth-child(4n+3) { margin-top: 90px; }
+
+    .card {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      outline: none;
+    }
+    .sticker {
+      --rot: 0deg;
+      position: relative;
+      transform: rotate(var(--rot));
+      filter: drop-shadow(2px 4px 5px rgba(0,0,0,.22));
+      cursor: pointer;
+    }
+    /* Vind-effekten ligger i js/papir.js: den tegner merket og skyggen på et lerret */
+    .sticker.har-papir { filter: none; }
+    .sticker.har-papir img { opacity: 0; }
+    .sticker .papir { position: absolute; pointer-events: none; }
+    .card:focus-visible .sticker { outline: 3px solid var(--ink); outline-offset: 10px; border-radius: 8px; }
+
+    .sticker img { display: block; width: calc(min(440px, 38vw) * var(--skala, 1)); height: auto; }
+
+    /* Midlertidig papir-lapp når det ikke er lagt inn bilde ennå */
+    .label {
+      width: min(400px, 38vw);
+      padding: 34px 26px 22px;
+      text-align: center;
+    }
+    .label .paper {
+      position: absolute;
+      inset: 0;
+      background: var(--c1);
+    }
+    .label .title {
+      position: relative;
+      display: block;
+      color: var(--c2);
+      font-family: "Alfa Slab One", serif;
+      font-size: clamp(26px, 3.3vw, 50px);
+      line-height: 1.02;
+      white-space: nowrap;
+    }
+    .label .tag {
+      position: relative;
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 14px 6px;
+      background: #f4ecd9;
+      color: #1d1d1d;
+      font-family: var(--hand);
+      font-weight: 700;
+      font-size: clamp(22px, 2.4vw, 32px);
+      transform: rotate(-2deg);
+      box-shadow: 1px 2px 3px rgba(0,0,0,.15);
+    }
+    .tape {
+      position: absolute;
+      width: 110px;
+      height: 32px;
+      background: rgba(235, 228, 205, .78);
+      box-shadow: 0 1px 2px rgba(0,0,0,.08);
+      z-index: 2;
+      top: -14px;
+      left: -26px;
+      transform: rotate(-28deg);
+    }
+    .tape.r { left: auto; right: -26px; top: auto; bottom: -10px; transform: rotate(-24deg); }
+    .clip {
+      position: absolute;
+      z-index: 3;
+      top: -26px;
+      left: 22px;
+      width: 30px;
+      height: 82px;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; row-gap: 50px; }
+      .grid .card:nth-child(n) { margin-top: 0; }
+      .sticker img { width: calc(min(360px, 82vw) * var(--skala, 1)); }
+      .label { width: min(360px, 82vw); }
+    }
+  </style>
+</head>
+<body data-page="home">
+
+  <header class="hero">
+    <a href="om-meg.html" class="ransom" data-ransom="Siren Marie" data-image="img/navn.webp" style="color:inherit"></a>
+
+    <div class="portrait">
+      <img src="img/meg.webp" width="878" height="1490" alt="Siren Marie som liten i vinterdress. Tekst rundt: En Art Director på jakt etter problemer som kan løses med målgruppeforståelse, strategi og kreativitet.">
+    </div>
+
+  </header>
+
+  <main id="arkiv">
+    <h2 class="arkiv-title"><img src="img/mitt-arkiv.webp" width="2000" height="667" alt="Mitt arkiv:"></h2>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script src="js/projects.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/papir.js"></script>
+  <script src="js/vind.js"></script>
+  <script src="js/blad.js"></script>
+  <script>
+    const grid = document.getElementById("grid");
+    const bladd = document.documentElement.classList.contains("bladd");
+    const rots = [-3, 2.5, -1.5, 3, -2.5, 1.5, -3.5, 2];
+    const clipSvg = `<svg class="clip" viewBox="0 0 30 82" fill="none" stroke="#8a6a52" stroke-width="3" stroke-linecap="round"><path d="M8 70 V14 a7 7 0 0 1 14 0 V66 a10 10 0 0 1 -20 0 V22"/></svg>`;
+
+    PROJECTS.forEach((p, i) => {
+      const a = document.createElement("a");
+      a.className = "card reveal";
+      a.href = `prosjekt.html?p=${encodeURIComponent(p.slug)}`;
+      a.setAttribute("aria-label", `${p.title} – ${p.tagline}`);
+      a.style.transitionDelay = `${(i % 2) * 120}ms`;
+
+      const rot = rots[i % rots.length];
+      if (p.sticker) {
+        a.innerHTML = `<div class="sticker" style="--rot:0deg;--skala:${p.skala || 1}"><img src="${p.sticker}" alt="${p.title}" loading="${bladd ? "eager" : "lazy"}"></div>`;
+      } else {
+        const [c1, c2] = p.colors || ["#f4ecd9", "#1426c8"];
+        a.innerHTML = `
+          <div class="sticker label" style="--rot:${rot}deg;--c1:${c1};--c2:${c2}">
+            <span class="paper" style="clip-path:${tornClip(i + 1)}"></span>
+            ${i % 2 ? '<span class="tape"></span><span class="tape r"></span>' : clipSvg}
+            <span class="title" style="font-size:min(3.3vw, ${Math.min(50, 500 / p.title.length)}px)">${p.title}</span>
+            <span class="tag">${p.tagline}</span>
+          </div>`;
+      }
+      grid.appendChild(a);
+      blafrendePapir(a.querySelector(".sticker"), p.fester, p.stiv, p.lapp);
+      observeReveal(a);
+    });
+
+    // Som ark under Om meg ligger siden klar ved arkivet
+    if (self !== top) {
+      const tilArkivet = () => scrollTo({ top: document.getElementById("arkiv").offsetTop, behavior: "instant" });
+      tilArkivet();
+      addEventListener("load", tilArkivet);
+      addEventListener("resize", tilArkivet);
+    }
+  </script>
+</body>
+</html>
