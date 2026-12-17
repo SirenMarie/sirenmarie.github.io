@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prosjekt – Siren Marie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    html, body { height: 100%; }
+    body {
+      overflow: hidden;
+      --w: min(82vw, calc((100vh - 170px) * 16 / 9));  /* bredden på sliden */
+      --gap: 40px;
+    }
+
+    /* Håndtegnet pil tilbake */
+    .back {
+      position: fixed;
+      top: 22px;
+      left: 36px;
+      z-index: 10;
+      display: block;
+      width: 130px;
+      transition: transform .25s;
+    }
+    .back img { width: 100%; display: block; transform: scaleX(-1); }
+    .back:hover { transform: translateX(-8px) rotate(-4deg); }
+
+    /* Karusellen */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    .track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--gap);
+      transform: translate(calc(50vw - var(--w) / 2 - var(--i, 0) * (var(--w) + var(--gap))), -50%);
+      transition: transform .6s cubic-bezier(.22,.8,.24,1);
+    }
+    .slide {
+      position: relative;
+      flex: 0 0 var(--w);
+      aspect-ratio: 16 / 9;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      transform: scale(.9);
+      transition: transform .6s cubic-bezier(.22,.8,.24,1);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .slide.on { transform: none; cursor: default; }
+    /* Film oppå en slide */
+    .film { position: absolute; top: 0; height: 100%; }
+    .film video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; opacity: 0; }
+    .film.started video { opacity: 1; }
+    .film .play {
+      position: absolute; inset: 0; margin: auto;
+      width: clamp(48px, 6vw, 88px); height: clamp(48px, 6vw, 88px);
+      display: grid; place-items: center; padding: 0;
+      border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%;
+      background: rgba(20,20,20,.5); color: #fff; cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .film .play:hover { transform: scale(1.1); background: rgba(20,20,20,.7); }
+    .film .play svg { width: 55%; height: 55%; }
+    .film.started .play { display: none; }
+    .slide:not(.on) .film { pointer-events: none; }
+
+    .slide img, .slide iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+    }
+
+    /* Plassholder-slide før presentasjonen er lagt inn */
+    .slide.intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3%;
+      background: #f8f3e7;
+    }
+    .slide.intro img.st { position: static; width: auto; height: 58%; object-fit: contain; }
+    .slide.intro p {
+      margin: 0;
+      font-family: var(--marker);
+      color: var(--ink);
+      font-size: clamp(18px, 2vw, 30px);
+    }
+
+    /* Små pilknapper inni sliden */
+    /* Gjennomsiktige piler som dukker opp når musen er over sliden */
+    .arrow {
+      position: fixed;
+      top: 50%;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      margin-top: -36px;
+      padding: 0;
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      border-radius: 50%;
+      background: rgba(20, 20, 20, .28);
+      -webkit-backdrop-filter: blur(6px);
+              backdrop-filter: blur(6px);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s cubic-bezier(.3,1.6,.5,1), background .2s;
+    }
+    .arrow svg { width: 30px; height: 30px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+    .arrow.prev { left: calc(50vw - var(--w) / 2 + 20px); transform: translateX(-10px); }
+    .arrow.next { right: calc(50vw - var(--w) / 2 + 20px); transform: translateX(10px); }
+    body.show-arrows .arrow { opacity: 1; pointer-events: auto; transform: none; }
+    body.show-arrows .arrow:hover { background: rgba(20, 20, 20, .45); transform: scale(1.1); }
+    .arrow:active { transform: scale(.95) !important; }
+    body.show-arrows .arrow:disabled { opacity: 0; pointer-events: none; }
+
+    /* Prikker nederst */
+    .dots {
+      position: fixed;
+      left: 0; right: 0;
+      bottom: 14px;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+    }
+    .dots[hidden] { display: none; }
+    .dots button {
+      width: 9px; height: 9px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .dots button:hover { transform: scale(1.4); }
+    .dots button.on { background: #777; }
+
+    @media (max-width: 700px) {
+      .back { width: 80px; top: 16px; left: 16px; }
+      body { --w: 88vw; --gap: 16px; }
+      .arrow { width: 46px; height: 46px; margin-top: -23px; }
+      .arrow svg { width: 22px; height: 22px; }
+    }
+    /* Berøringsskjermer har ikke hover – der sveiper man i stedet */
+    @media (hover: none) {
+      .arrow { display: none; }
+    }
+  </style>
+</head>
+<body data-page="project">
+  <a class="back" href="index.html#arkiv" aria-label="Tilbake til arkivet"><img src="img/pil.webp" alt=""></a>
+
+  <div class="viewport">
+    <div class="track" id="track"></div>
+  </div>
+
+  <button class="arrow prev" id="prev" aria-label="Forrige slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg>
+  </button>
+  <button class="arrow next" id="next" aria-label="Neste slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg>
+  </button>
+  <div class="dots" id="dots"></div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const slug = new URLSearchParams(location.search).get("p");
+    const p = PROJECTS.find((x) => x.slug === slug) || PROJECTS[0];
+    document.title = `${p.title} – Siren Marie`;
+
+    const track = document.getElementById("track");
+    const dots = document.getElementById("dots");
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+
+    // Bygg slidene
+    let items;
+    if (p.embed) {
+      items = [`<iframe src="${p.embed}" allowfullscreen title="${p.title}"></iframe>`];
+    } else if (p.slides.length) {
+      items = p.slides.map((src, i) => `<img src="${src}" alt="${p.title}, slide ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""}>`);
+    } else {
+      items = [`<img class="st" src="${p.sticker}" alt="${p.title}"><p>Presentasjonen kommer snart</p>`];
+    }
+
+    // Filmer som ligger oppå et slide-bilde (se "videos" i js/projects.js)
+    Object.entries(p.videos || {}).forEach(([nr, v]) => {
+      items[nr - 1] += `
+        <div class="film" style="left:${v.left};width:${v.width}">
+          <video src="${v.src}" preload="metadata" playsinline></video>
+          <button class="play" aria-label="Spill av filmen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>`;
+    });
+
+    items.forEach((html, i) => {
+      const s = document.createElement("div");
+      s.className = "slide" + (!p.embed && !p.slides.length ? " intro" : "");
+      s.innerHTML = html;
+      s.onclick = () => i !== cur && go(i);
+      track.appendChild(s);
+
+      const d = document.createElement("button");
+      d.setAttribute("aria-label", `Slide ${i + 1}`);
+      d.onclick = () => go(i);
+      dots.appendChild(d);
+    });
+    if (items.length < 2) dots.hidden = true;
+
+    let cur = 0;
+    function go(i) {
+      cur = Math.max(0, Math.min(items.length - 1, i));
+      track.style.setProperty("--i", cur);
+      [...track.children].forEach((s, k) => s.classList.toggle("on", k === cur));
+      [...dots.children].forEach((d, k) => d.classList.toggle("on", k === cur));
+      prev.disabled = cur === 0;
+      next.disabled = cur === items.length - 1;
+      // stopp filmen når man blar bort fra den
+      track.querySelectorAll(".slide:not(.on) video").forEach((v) => v.pause());
+    }
+
+    track.querySelectorAll(".film").forEach((f) => {
+      const v = f.querySelector("video");
+      f.querySelector(".play").onclick = () => v.play();
+      v.onplay = () => { v.controls = true; f.classList.add("started"); };
+      v.onended = () => { v.controls = false; v.currentTime = 0; f.classList.remove("started"); };
+    });
+    // Vis pilene når musen er over den aktive sliden (eller over pilene selv)
+    document.addEventListener("mousemove", (e) => {
+      const r = track.children[cur].getBoundingClientRect();
+      const over = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      const onArrow = e.target.closest && e.target.closest(".arrow");
+      document.body.classList.toggle("show-arrows", !!(over || onArrow));
+    });
+    document.addEventListener("mouseleave", () => document.body.classList.remove("show-arrows"));
+
+    prev.onclick = () => go(cur - 1);
+    next.onclick = () => go(cur + 1);
+
+    document.addEventListener("keydown", (e) => {
+      // la filmen bruke tastene selv når den er valgt eller i fullskjerm
+      if (document.fullscreenElement || e.target.closest?.(".film")) return;
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(cur + 1); }
+      if (e.key === "ArrowLeft") go(cur - 1);
+      if (e.key === "Escape") location.href = "index.html#arkiv";
+    });
+
+    // Sveip på mobil / styreflate
+    let sx = null;
+    addEventListener("touchstart", (e) => (sx = e.target.closest?.(".film.started") ? null : e.touches[0].clientX), { passive: true });
+    addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    let wheelLock = false;
+    addEventListener("wheel", (e) => {
+      if (wheelLock || Math.abs(e.deltaX) < 30 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+      wheelLock = true;
+      go(cur + (e.deltaX > 0 ? 1 : -1));
+      setTimeout(() => (wheelLock = false), 600);
+    }, { passive: true });
+
+    go(0);
+  </script>
+</body>
+</html>

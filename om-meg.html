@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Om meg – Siren Marie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Bowlby+One&family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Kommer man hit ved å bla om forsiden, skal siden ligge ferdig på arket
+    (function (html) {
+      if (self !== top) html.classList.add("bladd", "i-ramme");
+      try {
+        if (self === top && sessionStorage.getItem("bladd")) { html.classList.add("bladd"); sessionStorage.removeItem("bladd"); }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <style>
+    /* Siden er ett stort ark på 1366 × 881, som skalerer med vinduet.
+       --x, --y og --b er plass fra venstre, plass fra toppen og bredde i de målene. */
+    main { max-width: 1700px; margin: 0 auto; padding-bottom: 110px; }
+    .side-icons { margin-top: 50px; }
+    .ark { position: relative; aspect-ratio: 1366 / 881; }
+    .ark > * {
+      position: absolute;
+      left: calc(var(--x) / 1366 * 100%);
+      top: calc(var(--y) / 881 * 100%);
+      width: calc(var(--b) / 1366 * 100%);
+      height: auto;
+    }
+    .avsnitt-1 { --x: 140; --y: 52; --b: 343; }
+    .foto      { --x: 440; --y: 180; --b: 460; margin: 0; pointer-events: none; }
+    .avsnitt-2 { --x: 860; --y: 269.5; --b: 378; }
+    .avsnitt-3 { --x: 230.5; --y: 652; --b: 366; }
+
+    /* De løse trådene ligger oppå fotoet, og beveger seg i vinden (js/vind.js) */
+    .foto img { display: block; width: 100%; height: auto; }
+    .foto .traad { position: absolute; left: 0; top: 0; }
+    .vind-traad { position: absolute; left: calc(-120 / 1840 * 100%); top: calc(-120 / 2060 * 100%); width: calc(2080 / 1840 * 100%); height: calc(2300 / 2060 * 100%); visibility: hidden; }
+    .foto.blaaser .traad { visibility: hidden; }
+    .foto.blaaser .vind-traad { visibility: visible; }
+
+    .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    /* Smale skjermer: alt under hverandre, så håndskriften er stor nok til å leses */
+    @media (max-width: 1000px) {
+      .ark {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 140px 22px 0;
+      }
+      .ark > * { position: static; width: min(100%, 440px); }
+      .ark .foto { position: relative; left: 0; top: 0; align-self: center; width: min(100%, 480px); margin: -14px 0; }
+      .ark .avsnitt-2 { align-self: flex-end; }
+      .side-icons { margin-top: 90px; }
+    }
+  </style>
+</head>
+<body data-page="about">
+  <main>
+    <h1 class="skjult">Om meg</h1>
+    <div class="ark">
+      <img class="avsnitt-1" src="img/om-meg-brev.webp" width="1338" height="898" alt="Da jeg var liten, hadde jeg fire svar på hva jeg ville bli. Yrkestitlene har jeg lagt fra meg, men de gjenspeiler fortsatt alt jeg synes er spennende å jobbe med: løse problemer med nysgjerrighet, skape historier og gi dem liv gjennom formidling og visuelt uttrykk.">
+      <figure class="foto">
+        <img src="img/om-meg-foto.webp" width="1840" height="2060" alt="Foto av en steinvegg, sydd fast med rød tråd, der et barn i vinterdress er klippet ut. Inni omrisset står det: Detektiv, Forfatter, Skuespiller, Designer.">
+        <img class="traad" src="img/om-meg-traad.webp" width="1840" height="2060" alt="">
+      </figure>
+      <img class="avsnitt-2" src="img/om-meg-avsnitt-2.webp" width="1415" height="961" alt="Jeg er opptatt av å menneskeliggjøre begrepene «målgruppe», «innsikt» og «kreativitet». For meg er ikke en målgruppe bare en fiktiv persona, men ekte mennesker som vi omgås med hver dag. Innsikt er ikke bare statistikk. Det oppstår når vi forstår hva folk kjenner på, og hvorfor de gjør som de gjør. Og hadde kreativitet bare vært å sette sammen kjente elementer til en ny kombo, kunne vi gitt jobben til kunstig intelligens.">
+      <img class="avsnitt-3" src="img/om-meg-avsnitt-3.webp" width="1686" height="773" alt="Jeg tok en bachelor i Art Direction, i håp om å kunne leve av å finne på idéer og formidle dem på måter som inspirerer. Den drømmen holder jeg fortsatt på.">
+    </div>
+  </main>
+
+  <script src="js/projects.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/vind.js"></script>
+  <script src="js/blad.js"></script>
+</body>
+</html>

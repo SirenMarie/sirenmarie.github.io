@@ -1,0 +1,134 @@
+:root {
+  --bg: #cff3f1;
+  --ink: #1a1ec8;       /* den blå penne-fargen */
+  --paper: #f4ecd9;
+  --hand: "Caveat", cursive;
+  --marker: "Permanent Marker", cursive;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg) url("../img/bakgrunn.webp") center / cover fixed;
+  color: #222;
+  font-family: var(--hand);
+  overflow-x: hidden;
+}
+
+main, header, nav, footer { position: relative; z-index: 1; }
+
+a { color: inherit; }
+
+/* ---------- Mail og LinkedIn nederst på siden ---------- */
+.side-icons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 130px;
+}
+.side-icons a {
+  display: block;
+  width: 72px;
+  height: 72px;
+  color: var(--ink);
+  transition: transform .25s;
+}
+.side-icons a:hover { animation: wiggle-icon .6s ease-in-out; transform: scale(1.1); }
+.side-icons img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@keyframes wiggle-icon {
+  0%,100% { transform: scale(1.1) rotate(0); }
+  25% { transform: scale(1.12) rotate(-9deg); }
+  60% { transform: scale(1.12) rotate(7deg); }
+}
+
+/* Navnet som bilde */
+.ransom img {
+  display: block;
+  width: min(820px, 64vw);
+  height: auto;
+}
+/* Mens det blåser i bokstavene, tegnes de på et lerret oppå bildet (js/vind.js) */
+.vind-ramme { position: relative; display: block; }
+.vind-navn { position: absolute; left: -3%; top: 0; width: 106%; height: 100%; visibility: hidden; pointer-events: none; }
+.vind-ramme.blaaser img { opacity: 0; }
+.vind-ramme.blaaser .vind-navn { visibility: visible; }
+
+/* ---------- Navn i avisbokstaver ---------- */
+.ransom {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding-top: 60px;
+  text-decoration: none;
+}
+.ransom .word { display: flex; margin: 0 6px; }
+.ransom span.l {
+  display: inline-block;
+  font-size: clamp(46px, 7vw, 108px);
+  line-height: 1;
+  padding: .06em .1em .1em;
+  margin: 0 -1px;
+  box-shadow: 1px 2px 3px rgba(0,0,0,.18);
+  transition: transform .2s;
+}
+
+/* ---------- Overskrift med håndskrift ---------- */
+.marker-title {
+  font-family: var(--marker);
+  color: var(--ink);
+  font-size: clamp(56px, 7vw, 96px);
+  text-align: center;
+  margin: 0;
+  line-height: 1;
+}
+.marker-title .underline {
+  display: block;
+  width: min(440px, 80%);
+  height: 18px;
+  margin: 2px auto 0;
+}
+
+/* ---------- Animasjoner ---------- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1150px) {
+  .ransom { padding-top: 110px; }
+}
+
+@media (max-width: 700px) {
+  .side-icons { margin-top: 90px; gap: 22px; }
+  .side-icons a { width: 60px; height: 60px; }
+  .ransom { padding-top: 90px; }
+}
+
+/* ---------- Om meg: arket under forsiden, i samme papir ---------- */
+.blad-ark { background: var(--bg) url("../img/bakgrunn.webp") center / cover; }
+/* Når man har bladd seg hit, ligger innholdet allerede på arket */
+html.bladd { scroll-behavior: auto; }
+.bladd .reveal { opacity: 1; transform: none; transition: none; }
+.i-ramme { scrollbar-width: none; }
+
+/* ---------- Brettet hjørne på forsiden (js/blad.js) ---------- */
+.blad-bak, .blad-brett { position: absolute; inset: 0; width: 100%; height: 100%; }
+.blad-bak { z-index: 40; overflow: hidden; }
+.blad-bak iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; pointer-events: none; }
+.blad-ark { position: absolute; inset: 0; transition: opacity .3s .08s; }
+.blad-tekst { position: absolute; }
+.blad-tekst img { display: block; width: 100%; height: auto; transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+.blad-bak.over .blad-tekst img { transform: translateY(16%) scale(1.16); }
+.blad-bak.blar iframe { visibility: visible; }
+.blad-bak.blar .blad-ark { opacity: 0; }
+.blad-brett { z-index: 41; pointer-events: none; }
+.blad-lenke { position: absolute; top: 0; right: 0; z-index: 42; outline: none; -webkit-tap-highlight-color: transparent; }
