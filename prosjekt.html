@@ -162,7 +162,21 @@
     .se-film:hover span { transform: translateY(5px); }
     @media (max-width: 700px) { .se-film { font-size: 17px; top: calc(100vh - 52px); } }
 
-/* Prikker nederst */
+    /* Navn i hjørnet på hver slide (se "credit" i js/projects.js) */
+    .credit {
+      position: absolute;
+      left: 2.4%;
+      bottom: 3.2%;
+      z-index: 2;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: max(9px, calc(var(--w) * .0105));
+      letter-spacing: .02em;
+      color: rgba(255,255,255,.85);
+      pointer-events: none;
+    }
+    .credit.lys { color: rgba(20,20,20,.7); }
+
+    /* Prikker nederst */
     .dots {
       position: fixed;
       left: 0; right: 0;
@@ -256,6 +270,9 @@
         </div>`;
     });
 
+    // Navn nederst i hjørnet på hver slide
+    if (p.credit) items = items.map((html) => html + `<span class="credit">${p.credit}</span>`);
+
     items.forEach((html, i) => {
       const s = document.createElement("div");
       s.className = "slide" + (!p.embed && !p.slides.length ? " intro" : "");
@@ -269,6 +286,24 @@
       dots.appendChild(d);
     });
     if (items.length < 2) dots.hidden = true;
+
+    // Mørk skrift der hjørnet på sliden er lyst
+    if (p.credit) track.querySelectorAll(".slide").forEach((s) => {
+      const img = s.querySelector("img"), c = s.querySelector(".credit");
+      if (!img || !c) return;
+      const sjekk = () => {
+        try {
+          const cv = document.createElement("canvas"); cv.width = 40; cv.height = 6;
+          const x = cv.getContext("2d");
+          const w = img.naturalWidth, h = img.naturalHeight;
+          x.drawImage(img, w * .015, h * .93, w * .2, h * .05, 0, 0, 40, 6);
+          const d = x.getImageData(0, 0, 40, 6).data; let l = 0;
+          for (let k = 0; k < d.length; k += 4) l += .299 * d[k] + .587 * d[k + 1] + .114 * d[k + 2];
+          c.classList.toggle("lys", l / (d.length / 4) > 160);
+        } catch (e) {}
+      };
+      img.complete && img.naturalWidth ? sjekk() : img.addEventListener("load", sjekk);
+    });
 
     let cur = 0;
     function go(i) {
