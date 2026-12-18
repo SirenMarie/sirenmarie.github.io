@@ -78,6 +78,7 @@ const PROJECTS = [
     fester: [[0.14, 0.25], [0.85, 0.80]],
     colors: ["#e41b23", "#ffffff"],
     slides: ["img/prosjekter/coca-cola/01.png", "img/prosjekter/coca-cola/02.png", "img/prosjekter/coca-cola/03.png", "img/prosjekter/coca-cola/04.webp", "img/prosjekter/coca-cola/05.png", "img/prosjekter/coca-cola/06.png", "img/prosjekter/coca-cola/07.png", "img/prosjekter/coca-cola/08.png", "img/prosjekter/coca-cola/09.png", "img/prosjekter/coca-cola/10.png", "img/prosjekter/coca-cola/11.png", "img/prosjekter/coca-cola/12.webp", "img/prosjekter/coca-cola/13.webp", "img/prosjekter/coca-cola/14.webp", "img/prosjekter/coca-cola/15.png", "img/prosjekter/coca-cola/16.png", "img/prosjekter/coca-cola/17.webp", "img/prosjekter/coca-cola/18.webp", "img/prosjekter/coca-cola/19.webp", "img/prosjekter/coca-cola/20.webp", "img/prosjekter/coca-cola/21.webp", "img/prosjekter/coca-cola/22.webp", "img/prosjekter/coca-cola/23.webp", "img/prosjekter/coca-cola/24.webp", "img/prosjekter/coca-cola/25.webp", "img/prosjekter/coca-cola/26.webp", "img/prosjekter/coca-cola/27.webp", "img/prosjekter/coca-cola/28.webp", "img/prosjekter/coca-cola/29.webp"],
+    film: "img/prosjekter/coca-cola/film.mp4",   // film under presentasjonen
     embed: null,
   },
   {
