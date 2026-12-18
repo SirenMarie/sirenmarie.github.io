@@ -207,7 +207,7 @@
     // Filmer som ligger oppå et slide-bilde (se "videos" i js/projects.js)
     Object.entries(p.videos || {}).forEach(([nr, v]) => {
       items[nr - 1] += `
-        <div class="film" style="left:${v.left};width:${v.width}">
+        <div class="film" style="left:${v.left};width:${v.width}${v.top ? `;top:${v.top};height:${v.height}` : ""}">
           <video src="${v.src}" preload="metadata" playsinline></video>
           <button class="play" aria-label="Spill av filmen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
         </div>`;
