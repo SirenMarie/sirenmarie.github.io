@@ -65,6 +65,8 @@
     }
     .grid .card:nth-child(even) { margin-top: -30px; }
     .grid .card:nth-child(4n+3) { margin-top: 90px; }
+    /* et prosjekt alene på siste rad legges midt på */
+    .grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
     .card {
       display: flex;
