@@ -82,7 +82,7 @@ const PROJECTS = [
     sticker: "img/prosjekter/helly-hansen.webp",
     fester: [[0.51, 0.14]],
     colors: ["#b92d2b", "#ffffff"],
-    slides: ["img/prosjekter/helly-hansen/01.png", "img/prosjekter/helly-hansen/02.png", "img/prosjekter/helly-hansen/03.png", "img/prosjekter/helly-hansen/04.png", "img/prosjekter/helly-hansen/05.png", "img/prosjekter/helly-hansen/06.png", "img/prosjekter/helly-hansen/07.webp", "img/prosjekter/helly-hansen/08.webp", "img/prosjekter/helly-hansen/09.webp", "img/prosjekter/helly-hansen/10.webp", "img/prosjekter/helly-hansen/11.webp"],
+    slides: ["img/prosjekter/helly-hansen/01.png", "img/prosjekter/helly-hansen/02.png", "img/prosjekter/helly-hansen/03.png", "img/prosjekter/helly-hansen/04.png", "img/prosjekter/helly-hansen/05.png", "img/prosjekter/helly-hansen/06.png", "img/prosjekter/helly-hansen/07.webp", "img/prosjekter/helly-hansen/08-ny.webp", "img/prosjekter/helly-hansen/09.webp", "img/prosjekter/helly-hansen/10.webp", "img/prosjekter/helly-hansen/11.webp"],
     embed: null,
   },
   {
