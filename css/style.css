@@ -48,7 +48,7 @@ a { color: inherit; }
 /* Navnet som bilde */
 .ransom img {
   display: block;
-  width: min(820px, 64vw);
+  width: min(849px, 66.2vw);
   height: auto;
 }
 /* Mens det blåser i bokstavene, tegnes de på et lerret oppå bildet (js/vind.js) */
@@ -64,7 +64,9 @@ a { color: inherit; }
   flex-wrap: wrap;
   gap: 2px;
   margin: 0;
-  padding-top: 60px;
+  /* midten av bokstavene møter spissen av bretten øverst til høyre (js/blad.js):
+     spissen ≈ 1.043 × clamp(125px, 15.5vw, 185px), bokstavmidten ≈ 0.164 × navnets bredde */
+  padding-top: calc(clamp(130px, 16.17vw, 193px) - min(139.5px, 10.88vw));
   text-decoration: none;
 }
 .ransom .word { display: flex; margin: 0 6px; }
@@ -103,14 +105,9 @@ a { color: inherit; }
   .reveal { opacity: 1; transform: none; }
 }
 
-@media (max-width: 1150px) {
-  .ransom { padding-top: 110px; }
-}
-
 @media (max-width: 700px) {
   .side-icons { margin-top: 90px; gap: 22px; }
   .side-icons a { width: 60px; height: 60px; }
-  .ransom { padding-top: 90px; }
 }
 
 /* ---------- Om meg: arket under forsiden, i samme papir ---------- */
