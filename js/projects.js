@@ -53,6 +53,7 @@ const PROJECTS = [
     fester: [[0.32, 0.40], [0.66, 0.36]],
     colors: ["#f3e04a", "#1f6b2f"],
     slides: ["img/prosjekter/felleskjopet/01.png", "img/prosjekter/felleskjopet/02.png", "img/prosjekter/felleskjopet/03.png", "img/prosjekter/felleskjopet/04.png", "img/prosjekter/felleskjopet/05.png", "img/prosjekter/felleskjopet/06.png", "img/prosjekter/felleskjopet/07.png", "img/prosjekter/felleskjopet/08.webp", "img/prosjekter/felleskjopet/09.webp", "img/prosjekter/felleskjopet/10.webp", "img/prosjekter/felleskjopet/11.webp", "img/prosjekter/felleskjopet/12.png", "img/prosjekter/felleskjopet/13.webp", "img/prosjekter/felleskjopet/14.webp", "img/prosjekter/felleskjopet/15.webp", "img/prosjekter/felleskjopet/16.webp", "img/prosjekter/felleskjopet/17.webp", "img/prosjekter/felleskjopet/18.png", "img/prosjekter/felleskjopet/19.webp", "img/prosjekter/felleskjopet/20.png", "img/prosjekter/felleskjopet/21.webp", "img/prosjekter/felleskjopet/22.webp", "img/prosjekter/felleskjopet/23.png", "img/prosjekter/felleskjopet/24.webp", "img/prosjekter/felleskjopet/25.png", "img/prosjekter/felleskjopet/26.webp"],
+    videos: { 22: { src: "img/prosjekter/felleskjopet/film.mp4", left: "34.01%", width: "29.22%", top: "4.07%", height: "92.13%" } },   // film på slide 22
     embed: null,
   },
   {
