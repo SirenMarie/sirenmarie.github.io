@@ -114,4 +114,14 @@ const PROJECTS = [
     slides: ["img/prosjekter/trangia/01.png", "img/prosjekter/trangia/02.png", "img/prosjekter/trangia/03.png", "img/prosjekter/trangia/04.png", "img/prosjekter/trangia/05.png", "img/prosjekter/trangia/06.webp", "img/prosjekter/trangia/07.webp", "img/prosjekter/trangia/08.webp", "img/prosjekter/trangia/09.webp", "img/prosjekter/trangia/10.webp", "img/prosjekter/trangia/11.webp", "img/prosjekter/trangia/12.webp", "img/prosjekter/trangia/13.webp"],
     embed: null,
   },
+  {
+    slug: "side-hustles",
+    title: "Side hustles",
+    tagline: "Smalltalk-seminar og Refleksfest",
+    sticker: "img/prosjekter/side-hustles.webp",
+    fester: [[0.335, 0.2]],   // bindersen
+    colors: ["#f2efe8", "#e04e3c"],
+    slides: ["img/prosjekter/side-hustles/01.webp", "img/prosjekter/side-hustles/02.webp", "img/prosjekter/side-hustles/03.webp", "img/prosjekter/side-hustles/04.webp", "img/prosjekter/side-hustles/05.webp", "img/prosjekter/side-hustles/06.webp", "img/prosjekter/side-hustles/07.webp", "img/prosjekter/side-hustles/08.webp", "img/prosjekter/side-hustles/09.webp", "img/prosjekter/side-hustles/10.webp", "img/prosjekter/side-hustles/11.webp", "img/prosjekter/side-hustles/12.webp", "img/prosjekter/side-hustles/13.webp", "img/prosjekter/side-hustles/14.webp"],
+    embed: null,
+  },
 ];
