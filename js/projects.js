@@ -22,6 +22,7 @@
     embed    – ALTERNATIV til slides: lim inn en "embed"-lenke fra Canva,
                Google Slides, Figma eller en PDF, så vises den i stedet.
     film     – (valgfritt) en film som vises under presentasjonen, se Telenor
+    credit   – (valgfritt) navn i liten skrift nederst til venstre på hver slide
   ============================================================
 */
 const PROJECTS = [
@@ -34,6 +35,7 @@ const PROJECTS = [
     colors: ["#1d3f94", "#ffffff"],
     slides: ["img/prosjekter/trygg-trafikk/01.webp", "img/prosjekter/trygg-trafikk/02.png", "img/prosjekter/trygg-trafikk/03.png", "img/prosjekter/trygg-trafikk/04.png", "img/prosjekter/trygg-trafikk/05.png", "img/prosjekter/trygg-trafikk/06.png", "img/prosjekter/trygg-trafikk/07.webp", "img/prosjekter/trygg-trafikk/08.webp", "img/prosjekter/trygg-trafikk/09.webp", "img/prosjekter/trygg-trafikk/10.webp", "img/prosjekter/trygg-trafikk/11.webp", "img/prosjekter/trygg-trafikk/12.webp"],
     videos: { 11: { src: "img/prosjekter/trygg-trafikk/film.mp4", left: "34.17%", width: "31.67%" } },   // film på slide 11
+    credit: "Siren Marie & Oliver",
     embed: null,
   },
   {
