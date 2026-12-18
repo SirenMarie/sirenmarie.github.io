@@ -121,7 +121,7 @@ const PROJECTS = [
     sticker: "img/prosjekter/side-hustles.webp",
     fester: [[0.335, 0.2]],   // bindersen
     colors: ["#f2efe8", "#e04e3c"],
-    slides: ["img/prosjekter/side-hustles/01.webp", "img/prosjekter/side-hustles/02.webp", "img/prosjekter/side-hustles/03.webp", "img/prosjekter/side-hustles/04.webp", "img/prosjekter/side-hustles/05.webp", "img/prosjekter/side-hustles/06.webp", "img/prosjekter/side-hustles/07.webp", "img/prosjekter/side-hustles/08.webp", "img/prosjekter/side-hustles/09.webp", "img/prosjekter/side-hustles/10.webp", "img/prosjekter/side-hustles/11.webp", "img/prosjekter/side-hustles/12.webp", "img/prosjekter/side-hustles/13.webp", "img/prosjekter/side-hustles/14.webp"],
+    slides: ["img/prosjekter/side-hustles/01.webp", "img/prosjekter/side-hustles/02.webp", "img/prosjekter/side-hustles/03.webp", "img/prosjekter/side-hustles/04.webp", "img/prosjekter/side-hustles/05.webp", "img/prosjekter/side-hustles/06.webp", "img/prosjekter/side-hustles/08.webp", "img/prosjekter/side-hustles/09.webp", "img/prosjekter/side-hustles/10.webp", "img/prosjekter/side-hustles/11.webp", "img/prosjekter/side-hustles/12.webp", "img/prosjekter/side-hustles/13.webp", "img/prosjekter/side-hustles/14.webp"],
     embed: null,
   },
 ];
