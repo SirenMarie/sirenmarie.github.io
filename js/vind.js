@@ -106,7 +106,10 @@ const VIND_TRAAD = {
 
   // Hvor hver bokstav står i navn.webp (venstre, høyre). I navn-bokstaver.webp er de
   // samme bitene skilt fra hverandre med 40 px luft, så de kan bevege seg hver for seg.
-  const BITER = [[24, 243], [245, 377], [379, 557], [555, 776], [772, 992], [1003, 1223], [1221, 1417], [1419, 1602], [1598, 1774], [1769, 1982]];
+  // «Marie» står MELLOM px lenger til høyre i navn-2.webp enn i atlaset.
+  const MELLOM = 70, BREDDE = 2000 + MELLOM;
+  const BITER = [[24, 243], [245, 377], [379, 557], [555, 776], [772, 992], [1003, 1223], [1221, 1417], [1419, 1602], [1598, 1774], [1769, 1982]]
+    .map(([a, b], i) => i < 5 ? [a, b] : [a + MELLOM, b + MELLOM]);
 
   const FRAG_NAVN = `#version 300 es
   precision highp float;
@@ -117,6 +120,7 @@ const VIND_TRAAD = {
   uniform float fase[10];
   uniform float styrke;
   const vec2 ATLAS = vec2(2440., 340.);
+  const float MELLOM = 70., BREDDE = 2070.;
 
   // Hvor mye papirbiten løfter seg: limt øverst, løs nederst og i hjørnene
   float bolge(vec2 p, float f, float w) {
@@ -127,13 +131,13 @@ const VIND_TRAAD = {
     return w * styrke * 24. * los * (.4 + .5 * a + .35 * b + .18 * c);
   }
   vec4 papir(int i, vec2 x, float bias) {
-    vec2 q = vec2(x.x + float(i + 1) * 40., x.y - 170.);
+    vec2 q = vec2(x.x + float(i + 1) * 40. - (i < 5 ? 0. : MELLOM), x.y - 170.);
     float inne = step(biter[i].x - 18., x.x) * step(x.x, biter[i].y + 18.) * step(0., q.y) * step(q.y, ATLAS.y);
     return texture(tex, q / ATLAS, bias) * inne;
   }
   void main() {
-    // samme mål som navn.webp, med 60 px luft i sidene
-    vec2 x = vec2(v.x * 2120. - 60., v.y * 667.);
+    // samme mål som navn-2.webp, med 3 % luft i hver side
+    vec2 x = vec2(v.x * BREDDE * 1.06 - BREDDE * .03, v.y * 667.);
     ut = vec4(0.);
     for (int i = 0; i < 10; i++) {
       if (x.x < biter[i].x - 60. || x.x > biter[i].y + 60.) continue;
@@ -188,8 +192,8 @@ const VIND_TRAAD = {
 
     lenke.addEventListener("pointermove", (e) => {
       const r = img.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width * 2000, y = (e.clientY - r.top) / r.height * 667;
-      if (y < 150 || y > 520 || x < 0 || x > 2000) return blaas(null);
+      const x = (e.clientX - r.left) / r.width * BREDDE, y = (e.clientY - r.top) / r.height * 667;
+      if (y < 150 || y > 520 || x < 0 || x > BREDDE) return blaas(null);
       blaas(BITER.map(([a, b]) => {
         const s = Math.exp(-(((x - (a + b) / 2) / (200 * VIND_NAVN.bredde)) ** 2));
         return s > .06 ? s : 0;

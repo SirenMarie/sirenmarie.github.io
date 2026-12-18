@@ -35,7 +35,7 @@ const CONTACT = {
   // Navnet i avisbokstaver
   const ransomEl = document.querySelector("[data-ransom]");
   if (ransomEl && ransomEl.dataset.image) {
-    ransomEl.innerHTML = `<img src="${ransomEl.dataset.image}" width="2000" height="667" alt="${ransomEl.dataset.ransom}">`;
+    ransomEl.innerHTML = `<img src="${ransomEl.dataset.image}" width="2070" height="667" alt="${ransomEl.dataset.ransom}">`;
   } else if (ransomEl) {
     const styles = [
       { bg: "#f1e7cf", fg: "#141414", font: "'Abril Fatface', serif" },
