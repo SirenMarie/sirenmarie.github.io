@@ -21,6 +21,7 @@
                (eksporter presentasjonen som JPG/PNG, én fil per slide)
     embed    – ALTERNATIV til slides: lim inn en "embed"-lenke fra Canva,
                Google Slides, Figma eller en PDF, så vises den i stedet.
+    film     – (valgfritt) en film som vises under presentasjonen, se Telenor
   ============================================================
 */
 const PROJECTS = [
@@ -64,6 +65,7 @@ const PROJECTS = [
     fester: [[0.16, 0.20], [0.22, 0.55], [0.80, 0.17]],
     colors: ["#f4efe2", "#1b6fd8"],
     slides: ["img/prosjekter/telenor/01.png", "img/prosjekter/telenor/02.webp", "img/prosjekter/telenor/03.png", "img/prosjekter/telenor/04.png", "img/prosjekter/telenor/05.webp", "img/prosjekter/telenor/06.png", "img/prosjekter/telenor/07.webp", "img/prosjekter/telenor/08.png", "img/prosjekter/telenor/09.png", "img/prosjekter/telenor/10.png", "img/prosjekter/telenor/11.png", "img/prosjekter/telenor/12.png", "img/prosjekter/telenor/13.png", "img/prosjekter/telenor/14.webp", "img/prosjekter/telenor/15.webp", "img/prosjekter/telenor/16.webp", "img/prosjekter/telenor/17.png", "img/prosjekter/telenor/18.png", "img/prosjekter/telenor/19.webp", "img/prosjekter/telenor/20.webp", "img/prosjekter/telenor/21.webp", "img/prosjekter/telenor/22.png", "img/prosjekter/telenor/23.webp", "img/prosjekter/telenor/24.webp", "img/prosjekter/telenor/25.webp", "img/prosjekter/telenor/26.png", "img/prosjekter/telenor/27.webp", "img/prosjekter/telenor/28.webp", "img/prosjekter/telenor/29.webp", "img/prosjekter/telenor/30.webp", "img/prosjekter/telenor/31.webp"],
+    film: "img/prosjekter/telenor/film.mp4",   // film under presentasjonen
     embed: null,
   },
   {
