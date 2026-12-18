@@ -131,7 +131,38 @@
     .arrow:active { transform: scale(.95) !important; }
     body.show-arrows .arrow:disabled { opacity: 0; pointer-events: none; }
 
-    /* Prikker nederst */
+    /* Film under presentasjonen (se "film" i js/projects.js): siden kan da rulles */
+    html.med-film, html.med-film body { height: auto; }
+    html.med-film { scroll-behavior: smooth; }
+    body.med-film { overflow-x: hidden; overflow-y: auto; }
+    body.med-film .viewport, body.med-film .arrow, body.med-film .dots { position: absolute; }
+    body.med-film .viewport { height: 100vh; bottom: auto; }
+    .filmdel { padding: calc(100vh + 10px) 0 90px; }
+    .filmdel video {
+      scroll-margin-top: 40px;
+      display: block;
+      width: var(--w);
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+    }
+    .se-film {
+      position: absolute;
+      top: calc(100vh - 62px);
+      right: calc(50vw - var(--w) / 2);
+      z-index: 6;
+      font-family: var(--marker);
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .25s;
+    }
+    .se-film span { display: inline-block; transition: transform .25s; }
+    .se-film:hover span { transform: translateY(5px); }
+    @media (max-width: 700px) { .se-film { font-size: 17px; top: calc(100vh - 52px); } }
+
+/* Prikker nederst */
     .dots {
       position: fixed;
       left: 0; right: 0;
@@ -181,6 +212,8 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg>
   </button>
   <div class="dots" id="dots"></div>
+  <a class="se-film" id="se-film" href="#film" hidden>Se filmen <span>↓</span></a>
+  <section class="filmdel" id="filmdel" hidden></section>
 
   <script src="js/projects.js"></script>
   <script src="js/common.js"></script>
@@ -193,6 +226,16 @@
     const dots = document.getElementById("dots");
     const prev = document.getElementById("prev");
     const next = document.getElementById("next");
+
+    // Film under presentasjonen
+    if (p.film) {
+      document.documentElement.classList.add("med-film");
+      document.body.classList.add("med-film");
+      const fd = document.getElementById("filmdel");
+      fd.hidden = false;
+      fd.innerHTML = `<video id="film" src="${p.film}" controls playsinline preload="metadata"></video>`;
+      document.getElementById("se-film").hidden = false;
+    }
 
     // Bygg slidene
     let items;
@@ -259,7 +302,7 @@
 
     document.addEventListener("keydown", (e) => {
       // la filmen bruke tastene selv når den er valgt eller i fullskjerm
-      if (document.fullscreenElement || e.target.closest?.(".film")) return;
+      if (document.fullscreenElement || e.target.closest?.(".film, .filmdel")) return;
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(cur + 1); }
       if (e.key === "ArrowLeft") go(cur - 1);
       if (e.key === "Escape") location.href = "index.html#arkiv";
