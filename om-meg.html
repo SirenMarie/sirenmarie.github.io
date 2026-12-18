@@ -42,10 +42,6 @@
     .foto.blaaser .traad { visibility: hidden; }
     .foto.blaaser .vind-traad { visibility: visible; }
 
-    /* Vinden i fotoet (js/bilde-vind.js) tegnes på et lerret oppå bildet mens det blåser */
-    .foto .bilde-vind { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
-    .foto.bilde-blaaser .bilde-vind { visibility: visible; }
-    .foto.bilde-blaaser > img:not(.traad) { visibility: hidden; }
     .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     /* Smale skjermer: alt under hverandre, så håndskriften er stor nok til å leses */
@@ -83,7 +79,6 @@
   <script src="js/projects.js"></script>
   <script src="js/common.js"></script>
   <script src="js/vind.js"></script>
-  <script src="js/bilde-vind.js"></script>
   <script src="js/blad.js"></script>
 </body>
 </html>
