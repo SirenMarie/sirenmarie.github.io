@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Bowlby+One&family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script>
     // Kommer man hit ved å bla om fra Om meg, skal siden ligge ferdig på arket
     (function (html) {
@@ -27,7 +27,7 @@
     }
     .portrait {
       width: min(440px, 70vw);
-      margin-top: 40px;
+      margin-top: max(-30px, calc(10px - 5.4vw));
     }
     .portrait > img {
       display: block;
@@ -153,7 +153,7 @@
 <body data-page="home">
 
   <header class="hero">
-    <a href="om-meg.html" class="ransom" data-ransom="Siren Marie" data-image="img/navn.webp" style="color:inherit"></a>
+    <a href="om-meg.html" class="ransom" data-ransom="Siren Marie" data-image="img/navn-2.webp" style="color:inherit"></a>
 
     <div class="portrait">
       <img src="img/meg-ny.webp" width="878" height="1490" alt="Siren Marie som liten i vinterdress. Tekst rundt: En kreatør på jakt etter problemer som kan løses med nysgjerrighet, oppfinnsomhet og emosjonell intelligens.">
@@ -167,9 +167,9 @@
   </main>
 
   <script src="js/projects.js"></script>
-  <script src="js/common.js"></script>
+  <script src="js/common.js?v=2"></script>
   <script src="js/papir.js"></script>
-  <script src="js/vind.js"></script>
+  <script src="js/vind.js?v=2"></script>
   <script src="js/blad.js"></script>
   <script>
     const grid = document.getElementById("grid");
