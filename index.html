@@ -37,6 +37,16 @@
       -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 84%, transparent 100%);
               mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 84%, transparent 100%);
     }
+    /* Vinden i barnet (js/bilde-vind.js) tegnes på et lerret oppå bildet mens det blåser */
+    .portrait { position: relative; }
+    .portrait > .bilde-vind {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      visibility: hidden; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 84%, transparent 100%);
+              mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 84%, transparent 100%);
+    }
+    .portrait.bilde-blaaser > .bilde-vind { visibility: visible; }
+    .portrait.bilde-blaaser > img { visibility: hidden; }
     .arkiv-title { margin: 0 0 110px; text-align: center; }
     .arkiv-title img { width: min(440px, 70vw); height: auto; }
 
@@ -173,6 +183,7 @@
   <script src="js/common.js"></script>
   <script src="js/papir.js"></script>
   <script src="js/vind.js"></script>
+  <script src="js/bilde-vind.js"></script>
   <script src="js/blad.js"></script>
   <script>
     const grid = document.getElementById("grid");
