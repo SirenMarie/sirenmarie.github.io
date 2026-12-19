@@ -82,8 +82,8 @@ a { color: inherit; }
   gap: 2px;
   margin: 0;
   /* midten av bokstavene møter spissen av bretten øverst til høyre (js/blad.js):
-     spissen ≈ 1.043 × clamp(125px, 15.5vw, 185px), bokstavmidten ≈ 0.164 × navnets bredde */
-  padding-top: calc(clamp(130px, 16.17vw, 193px) - min(139.5px, 10.88vw));
+     spissen ≈ 1.043 × clamp(95px, 15.5vw, 185px), bokstavmidten ≈ 0.164 × navnets bredde */
+  padding-top: calc(clamp(99px, 16.17vw, 193px) - min(139.5px, 10.88vw));
   text-decoration: none;
 }
 .ransom .word { display: flex; margin: 0 6px; }
