@@ -7,7 +7,7 @@
 */
 const BLAD = {
   hjorne: 185,        // hvor stort det brettede hjørnet er
-  hjorneMobil: 125,   // ... på smale skjermer
+  hjorneMobil: 95,    // ... på smale skjermer (mobil)
   varighet: 1700,     // hvor lang tid det tar å bla om, i millisekunder
   tykkelse: 3,        // hvor tjukt papiret ser ut, i piksler
 };
