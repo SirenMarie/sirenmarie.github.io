@@ -13,10 +13,27 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg) url("../img/bakgrunn.webp") center / cover fixed;
+  background: var(--bg);
   color: #222;
   font-family: var(--hand);
   overflow-x: hidden;
+}
+/* Papiret ligger i et eget lag som står stille bak siden. iPhone støtter ikke
+   «background-attachment: fixed» og forstørret da papiret til hele sidens høyde. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg) url("../img/bakgrunn.webp") center / cover;
+}
+/* Høye skjermer (mobil): samme papir speilet til en stående versjon, så det ikke forstørres */
+@media (max-aspect-ratio: 4/5) {
+  body::before { background-image: url("../img/bakgrunn-mobil.webp"); }
 }
 
 main, header, nav, footer { position: relative; z-index: 1; }
@@ -112,6 +129,7 @@ a { color: inherit; }
 
 /* ---------- Om meg: arket under forsiden, i samme papir ---------- */
 .blad-ark { background: var(--bg) url("../img/bakgrunn.webp") center / cover; }
+@media (max-aspect-ratio: 4/5) { .blad-ark { background-image: url("../img/bakgrunn-mobil.webp"); } }
 /* Når man har bladd seg hit, ligger innholdet allerede på arket */
 html.bladd { scroll-behavior: auto; }
 .bladd .reveal { opacity: 1; transform: none; transition: none; }
