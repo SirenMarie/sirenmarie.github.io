@@ -47,6 +47,31 @@
     .foto.foto-blaaser > img:first-child { visibility: hidden; }
     .foto.foto-blaaser .foto-vind { visibility: visible; }
 
+    /* Erfaring: den røde tråden med kryss, og hvor jeg har jobbet.
+       Plassene er i pikslene til tråd-bildet (1055 × 1491): --x og --y er øverste venstre hjørne, --b er bredden.
+       --x0, --y0, --w og --h er utsnittet som vises. */
+    .erfaring {
+      --x0: -2219; --y0: -330; --w: 4337; --h: 1881;
+      position: relative;
+      aspect-ratio: var(--w) / var(--h);
+      margin-top: -1%;
+    }
+    .erfaring > img, .erfaring > h2 {
+      position: absolute;
+      left: calc((var(--x) - var(--x0)) / var(--w) * 100%);
+      top: calc((var(--y) - var(--y0)) / var(--h) * 100%);
+      width: calc(var(--b) / var(--w) * 100%);
+      height: auto;
+    }
+    .erfaring > h2 { margin: 0; }
+    .erfaring > h2 img { display: block; width: 100%; height: auto; }
+    .e-tittel  { --x: -594; --y: -184; --b: 1034; }
+    .e-traad   { --x: 0;    --y: 0;    --b: 1055; }
+    .e-ring2   { --x: -629; --y: 183;  --b: 585; }
+    .e-sondre  { --x: 969;  --y: 590;  --b: 694; }
+    .e-1111    { --x: -786; --y: 1019; --b: 792; }
+    .e-tante   { --x: 829;  --y: 1187; --b: 844; }
+
     .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     /* Smale skjermer: alt under hverandre, så håndskriften er stor nok til å leses */
@@ -64,6 +89,8 @@
       .ark .foto { position: relative; left: 0; top: 0; align-self: center; width: min(100%, 480px); margin: -14px 0; }
       .ark .avsnitt-2 { align-self: flex-end; }
       .side-icons { margin-top: 90px; }
+      /* På mobil vises bare området rundt tråden, så teksten blir stor nok */
+      .erfaring { --x0: -830; --w: 2550; margin: 70px 16px 0; }
     }
   </style>
 </head>
@@ -79,6 +106,15 @@
       <img class="avsnitt-2" src="img/om-meg-avsnitt-2.webp" width="1415" height="961" alt="Jeg er opptatt av å menneskeliggjøre begrepene «målgruppe», «innsikt» og «kreativitet». For meg er ikke en målgruppe bare en fiktiv persona, men ekte mennesker som vi omgås med hver dag. Innsikt er ikke bare statistikk. Det oppstår når vi forstår hva folk kjenner på, og hvorfor de gjør som de gjør. Og hadde kreativitet bare vært å sette sammen kjente elementer til en ny kombo, kunne vi gitt jobben til kunstig intelligens.">
       <img class="avsnitt-3" src="img/om-meg-avsnitt-3.webp" width="1686" height="773" alt="Jeg tok en bachelor i Art Direction, i håp om å kunne leve av å finne på idéer og formidle dem på måter som inspirerer. Den drømmen holder jeg fortsatt på.">
     </div>
+
+    <section class="erfaring" aria-labelledby="erfaring-tittel">
+      <h2 id="erfaring-tittel" class="e-tittel"><img src="img/erfaring-tittel.webp" width="1000" height="323" alt="Erfaring" loading="lazy"></h2>
+      <img class="e-traad" src="img/erfaring-traad.webp" width="1055" height="1491" alt="" loading="lazy">
+      <img class="e-ring2" src="img/erfaring-ring2.webp" width="1000" height="455" alt="Ring 2 Reklamebyrå. Junior kreatør, april–juli 2026." loading="lazy">
+      <img class="e-sondre" src="img/erfaring-sondre.webp" width="1000" height="369" alt="Søndre Reklamebyrå. Frilans, kreatør, oktober–desember 2025." loading="lazy">
+      <img class="e-1111" src="img/erfaring-1111.webp" width="1000" height="332" alt="11:11 Reklamebyrå. Praksis, kreatør, september 2025–mars 2026." loading="lazy">
+      <img class="e-tante" src="img/erfaring-tante.webp" width="1000" height="277" alt="Tante Randi Reklamebyrå. Praksis, kreatør, oktober 2023." loading="lazy">
+    </section>
   </main>
 
   <script src="js/projects.js"></script>
