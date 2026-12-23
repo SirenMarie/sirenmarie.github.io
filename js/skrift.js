@@ -1,11 +1,11 @@
 /*
-  Kulepennskriften rundt barnet på forsiden blir skrevet når man beveger musen over bildet.
+  Kulepennskriften rundt barnet på forsiden blir skrevet med en gang man kommer inn på siden.
   Pennen følger midtlinjen i strekene, slik man skriver for hånd: den går langs streken,
   velger den retningen som fortsetter rettest i hvert veiskille, løfter seg når streken
   er slutt, og fortsetter på neste.
-  Så snart musen har vært over bildet, skriver pennen hele teksten ferdig i jevnt tempo,
-  og så blir teksten stående.
-  På mobil (uten mus), og for den som har slått av animasjoner, står teksten der fra start.
+  Pennen skriver hele teksten ferdig i jevnt tempo, og så blir teksten stående.
+  Mens skriften gjøres klar (et halvt sekund eller så), er bildet skjult, så teksten ikke blinker.
+  For den som har slått av animasjoner, står teksten der fra start.
 
   Teksten er en del av img/meg-ny.webp. Det som er blå skrift utenfor barnet
   (img/meg-maske.png, hvitt = barnet), regnes som teksten.
@@ -21,9 +21,12 @@ const SKRIFT = {
   const img = document.querySelector(".portrait > img");
   if (!img) return;
   const holder = img.parentElement;
-  const medMus = matchMedia("(hover: hover) and (pointer: fine)");
-  const rolig = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!medMus.matches || rolig.matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Skjul bildet til skriften er klar; vis det vanlige bildet om noe går galt eller tar for lang tid
+  holder.classList.add("skrift-venter");
+  let forSent = false;
+  const visVanlig = () => { forSent = true; holder.classList.remove("skrift-venter"); };
+  const nodstopp = setTimeout(visVanlig, 4000);
 
   // Linjen teksten følger, fra «En» nede til venstre, over luen og ned til «intelligens.» (px i meg-ny.webp).
   // Den bestemmer rekkefølgen bokstavene skrives i.
@@ -246,7 +249,7 @@ const SKRIFT = {
 
     const lerret = document.createElement("canvas");
     const gl = lerret.getContext("webgl2", { premultipliedAlpha: true, alpha: true, antialias: false });
-    if (!gl) return;
+    if (!gl) { visVanlig(); return; }
     const prog = gl.createProgram();
     for (const [type, kode] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
       const sh = gl.createShader(type);
@@ -255,7 +258,7 @@ const SKRIFT = {
       gl.attachShader(prog, sh);
     }
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn("Skrift:", gl.getProgramInfoLog(prog)); return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn("Skrift:", gl.getProgramInfoLog(prog)); visVanlig(); return; }
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -287,6 +290,8 @@ const SKRIFT = {
     gl.uniform1f(u("fersk"), 60 / kart.klokke);
     const uSkrevet = u("skrevet");
 
+    if (forSent) return; // teksten vises allerede vanlig; ikke la den forsvinne og skrives på nytt
+    clearTimeout(nodstopp);
     lerret.className = "skrift";
     lerret.setAttribute("aria-hidden", "true");
     img.after(lerret);
@@ -311,18 +316,14 @@ const SKRIFT = {
     }
     tegn();
     holder.classList.add("skrift-klar");
+    holder.classList.remove("skrift-venter");
+    clearTimeout(nodstopp);
     new ResizeObserver(() => { if (!raf) tegn(); }).observe(img);
     lerret.addEventListener("webglcontextlost", () => { lerret.remove(); holder.classList.remove("skrift-klar"); });
 
-    // Pennen begynner å skrive første gang musen kommer over bildet
-    function over(e) {
-      const r = img.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-      document.removeEventListener("pointermove", over);
-      sist = performance.now();
-      raf = requestAnimationFrame(tikk);
-    }
-    document.addEventListener("pointermove", over);
+    // Pennen begynner å skrive med en gang
+    sist = performance.now();
+    raf = requestAnimationFrame(tikk);
   }
-  start().catch((e) => console.warn("Skrift:", e));
+  start().catch((e) => { console.warn("Skrift:", e); visVanlig(); });
 })();
