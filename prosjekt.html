@@ -99,6 +99,24 @@
       font-size: clamp(18px, 2vw, 30px);
     }
 
+    /* Lyd på en slide (se "lyd" i js/projects.js): en usynlig knapp over høyttaleren på sliden */
+    .lyd {
+      position: absolute; left: 49.9%; top: 56.5%; width: 13.4%; aspect-ratio: 1;
+      transform: translate(-50%, -50%); border: 0; padding: 0; border-radius: 50%;
+      background: transparent; cursor: pointer; transition: transform .2s;
+    }
+    .lyd:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .lyd:focus-visible { outline: 3px solid #1d3d51; outline-offset: 4px; }
+    /* Ringer som brer seg ut mens lyden spilles */
+    .lyd::before, .lyd::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 3px solid #d9735b; opacity: 0; pointer-events: none;
+    }
+    .lyd.spiller::before { animation: lydring 1.6s ease-out infinite; }
+    .lyd.spiller::after { animation: lydring 1.6s ease-out .8s infinite; }
+    @keyframes lydring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+    .slide:not(.on) .lyd { pointer-events: none; }
+
     /* Små pilknapper inni sliden */
     /* Gjennomsiktige piler som dukker opp når musen er over sliden */
     .arrow {
@@ -229,7 +247,7 @@
   <a class="se-film" id="se-film" href="#film" hidden>Se casefilmen <span>↓</span></a>
   <section class="filmdel" id="filmdel" hidden></section>
 
-  <script src="js/projects.js"></script>
+  <script src="js/projects.js?v=2"></script>
   <script src="js/common.js"></script>
   <script>
     const slug = new URLSearchParams(location.search).get("p");
@@ -268,6 +286,11 @@
           <video src="${v.src}" preload="metadata" playsinline></video>
           <button class="play" aria-label="Spill av filmen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
         </div>`;
+    });
+
+    // Lyd som spilles av når man klikker på høyttaleren (se "lyd" i js/projects.js)
+    Object.entries(p.lyd || {}).forEach(([nr, src]) => {
+      items[nr - 1] += `<button class="lyd" aria-label="Spill av radiospoten"><audio src="${src}" preload="none"></audio></button>`;
     });
 
     // Navn nederst i hjørnet på hver slide
@@ -314,7 +337,7 @@
       prev.disabled = cur === 0;
       next.disabled = cur === items.length - 1;
       // stopp filmen når man blar bort fra den
-      track.querySelectorAll(".slide:not(.on) video").forEach((v) => v.pause());
+      track.querySelectorAll(".slide:not(.on) video, .slide:not(.on) audio").forEach((v) => v.pause());
     }
 
     track.querySelectorAll(".film").forEach((f) => {
@@ -322,6 +345,20 @@
       f.querySelector(".play").onclick = () => v.play();
       v.onplay = () => { v.controls = true; f.classList.add("started"); };
       v.onended = () => { v.controls = false; v.currentTime = 0; f.classList.remove("started"); };
+    });
+    track.querySelectorAll(".lyd").forEach((k) => {
+      const a = k.querySelector("audio");
+      k.onclick = (e) => {
+        if (!k.closest(".slide").classList.contains("on")) return;
+        e.stopPropagation();
+        if (a.paused) {
+          track.querySelectorAll("audio").forEach((b) => b !== a && b.pause());
+          a.play();
+        } else a.pause();
+      };
+      a.onplay = () => { k.classList.add("spiller"); k.setAttribute("aria-label", "Sett radiospoten på pause"); };
+      a.onpause = () => { k.classList.remove("spiller"); k.setAttribute("aria-label", "Spill av radiospoten"); };
+      a.onended = () => { a.currentTime = 0; };
     });
     // Vis pilene når musen er over den aktive sliden (eller over pilene selv)
     document.addEventListener("mousemove", (e) => {
