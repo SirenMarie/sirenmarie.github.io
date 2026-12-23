@@ -131,7 +131,7 @@ const PROJECTS = [
     fester: [[0.24, 0.14], [0.73, 0.88]],   // de to teipbitene
     skala: 0.78,   // merket er kvadratisk, de andre er avlange
     colors: ["#1d3d51", "#ffffff"],
-    slides: ["img/prosjekter/vvs-fagmann/01.png", "img/prosjekter/vvs-fagmann/02.png", "img/prosjekter/vvs-fagmann/03.png", "img/prosjekter/vvs-fagmann/04.png", "img/prosjekter/vvs-fagmann/05.png", "img/prosjekter/vvs-fagmann/06.png", "img/prosjekter/vvs-fagmann/07.png"],
+    slides: ["img/prosjekter/vvs-fagmann/01-creds.png", "img/prosjekter/vvs-fagmann/02-creds.png", "img/prosjekter/vvs-fagmann/03.png", "img/prosjekter/vvs-fagmann/04.png", "img/prosjekter/vvs-fagmann/05.png", "img/prosjekter/vvs-fagmann/06.png", "img/prosjekter/vvs-fagmann/07.png"],
     // radiospottene: klikk på høyttaleren midt på slide 5, 6 og 7
     lyd: {
       5: "img/prosjekter/vvs-fagmann/radio-1.mp3",   // Erik
