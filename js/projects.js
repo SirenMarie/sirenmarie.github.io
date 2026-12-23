@@ -22,6 +22,7 @@
     embed    – ALTERNATIV til slides: lim inn en "embed"-lenke fra Canva,
                Google Slides, Figma eller en PDF, så vises den i stedet.
     film     – (valgfritt) en film som vises under presentasjonen, se Telenor
+    lyd      – (valgfritt) lyd som spilles av når man klikker på høyttaleren på en slide, se VVS Fagmann
     credit   – (valgfritt) navn i liten skrift nederst til venstre på hver slide
   ============================================================
 */
@@ -120,6 +121,23 @@ const PROJECTS = [
     skala: 1.11,   // bildet har mer luft rundt seg enn de andre
     colors: ["#8f8f8f", "#ffffff"],
     slides: ["img/prosjekter/trangia/01.png", "img/prosjekter/trangia/02.png", "img/prosjekter/trangia/03.png", "img/prosjekter/trangia/04.png", "img/prosjekter/trangia/05.png", "img/prosjekter/trangia/06.webp", "img/prosjekter/trangia/07.webp", "img/prosjekter/trangia/08.webp", "img/prosjekter/trangia/09.webp", "img/prosjekter/trangia/10.webp", "img/prosjekter/trangia/11.webp", "img/prosjekter/trangia/12.webp", "img/prosjekter/trangia/13.webp"],
+    embed: null,
+  },
+  {
+    slug: "vvs-fagmann",
+    title: "VVS Fagmann",
+    tagline: "Rørleggeren din",
+    sticker: "img/prosjekter/vvs-fagmann.webp",
+    fester: [[0.24, 0.14], [0.73, 0.88]],   // de to teipbitene
+    skala: 0.78,   // merket er kvadratisk, de andre er avlange
+    colors: ["#1d3d51", "#ffffff"],
+    slides: ["img/prosjekter/vvs-fagmann/01.png", "img/prosjekter/vvs-fagmann/02.png", "img/prosjekter/vvs-fagmann/03.png", "img/prosjekter/vvs-fagmann/04.png", "img/prosjekter/vvs-fagmann/05.png", "img/prosjekter/vvs-fagmann/06.png", "img/prosjekter/vvs-fagmann/07.png"],
+    // radiospottene: klikk på høyttaleren midt på slide 5, 6 og 7
+    lyd: {
+      5: "img/prosjekter/vvs-fagmann/radio-1.mp3",   // Erik
+      6: "img/prosjekter/vvs-fagmann/radio-2.mp3",   // Malin
+      7: "img/prosjekter/vvs-fagmann/radio-3.mp3",   // Thomas
+    },
     embed: null,
   },
   {
